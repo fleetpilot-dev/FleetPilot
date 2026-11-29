@@ -32,7 +32,7 @@ flask-compress>=1.26
 gunicorn>=27.0.1
 
 # 2FA / TOTP support
-pyotp>=2.11.2
+pyotp>=2.12.1
 
 # Legacy YubiKey OTP support (optional)
 yubico-client>=1.13.0
