@@ -7,7 +7,10 @@ plugins {
 
 android {
     namespace = "com.fleetpilot"
-    compileSdk = 37   // the AndroidX libraries need it; targetSdk decides runtime behaviour
+    // The AndroidX libraries need 37.1 (Compose 1.13); targetSdk decides runtime behaviour.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.fleetpilot"

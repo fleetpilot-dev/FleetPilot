@@ -144,7 +144,7 @@ jobs:
           echo "$RUNNER_TEMP/gradle-$GRADLE_VERSION/bin" >> "$GITHUB_PATH"
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdkmanager" --licenses > /dev/null || true
-          "$sdkmanager" --install "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+          "$sdkmanager" --install "platforms;android-37.1" "build-tools;36.0.0" > /dev/null
 
       - name: Build (debug, unsigned)
         working-directory: FleetPilotAndroid
