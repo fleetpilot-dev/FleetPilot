@@ -80,6 +80,16 @@ jobs:
           yes | "$sdkmanager" --licenses > /dev/null || true
           "$sdkmanager" --install "platforms;android-37.1" "build-tools;36.0.0" > /dev/null
 
+      - name: Resolve the Gradle plugins (retried; the plugin download from Maven is sometimes flaky)
+        working-directory: FleetPilotAndroid
+        run: |
+          for attempt in 1 2 3; do
+            gradle --no-daemon --quiet help && exit 0
+            echo "::warning::Resolving the Gradle plugins failed (attempt $attempt of 3)"
+            [ "$attempt" -lt 3 ] && sleep $((attempt * 30))
+          done
+          exit 1
+
       - name: Build the release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
