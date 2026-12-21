@@ -47,6 +47,17 @@ def test_every_distribution_gets_its_package_manager(distro, like, family):
             assert desc
 
 
+def test_apt_update_finishes_interrupted_dpkg_first():
+    cmd = lambda d, like='', root=False, **k: ld.update_command(os_release(d, like), run_as_root=root, **k)[0]  # noqa: E731
+    for repo_only in (False, True):
+        full = cmd('debian', repo_only=repo_only, root=True)
+        sudo = cmd('debian', repo_only=repo_only)
+        assert full.startswith('env DEBIAN_FRONTEND=noninteractive dpkg --force-confold --configure -a && ')
+        assert sudo.startswith('$SUDO env DEBIAN_FRONTEND=noninteractive dpkg --force-confold --configure -a && ')
+        # The dpkg fix comes before the first apt-get step.
+        assert full.index('dpkg --force-confold --configure -a') < full.index('apt-get')
+
+
 def test_commands_per_family():
     cmd = lambda d, like='', root=False, **k: ld.update_command(os_release(d, like), run_as_root=root, **k)[0]  # noqa: E731
     assert 'env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 dist-upgrade -y' in cmd('linuxmint', 'ubuntu debian')

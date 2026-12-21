@@ -123,9 +123,13 @@ def _command(family, distro, info, repo_only, sudo):
     repo = 'repository-only update (preserving config files)'
     if family == 'apt':
         apt = f"{sudo}env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout={APT_LOCK_TIMEOUT}"
+        # Finish any half-installed packages first: an interrupted dpkg makes
+        # every apt step fail with code 100. Safe to run when there is nothing
+        # to finish. Keep --force-confold so local config files are preserved.
+        fix_dpkg = f"{sudo}env DEBIAN_FRONTEND=noninteractive dpkg --force-confold --configure -a && "
         if repo_only:
-            return f"{apt} update && {apt} upgrade -y -o Dpkg::Options::='--force-confold'", repo
-        return f"{apt} update && {apt} upgrade -y && {apt} dist-upgrade -y", full
+            return f"{fix_dpkg}{apt} update && {apt} upgrade -y -o Dpkg::Options::='--force-confold'", repo
+        return f"{fix_dpkg}{apt} update && {apt} upgrade -y && {apt} dist-upgrade -y", full
     if family == 'dnf':
         # dnf keeps changed configuration files (new ones become .rpmnew). CentOS 7 / Amazon Linux 2 only have yum.
         # dnf resolves first and takes its lock only for the transaction: started while dnf-automatic or
