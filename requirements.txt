@@ -17,7 +17,7 @@ python-dotenv>=1.2.4
 
 # HTTP requests for version checking
 requests>=2.34.2
-urllib3>=2.8.0
+urllib3>=2.8.1
 
 # Encrypts stored VM/storage controller credentials (without it they fall back to base64)
 cryptography>=51.0.1
@@ -38,7 +38,7 @@ pyotp>=2.12.5
 yubico-client>=1.13.0
 
 # Browser-native FIDO2/WebAuthn security keys (YubiKey, Windows Hello, passkeys)
-webauthn>=3.0.1,<4.0
+webauthn>=3.1.0,<4.0
 
 # USB HID (for Arctic Fan Controller and other USB devices)
 # Note: on Raspberry Pi install via: sudo apt install python3-hid
